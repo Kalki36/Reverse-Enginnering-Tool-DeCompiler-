@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeCompiler - Reverse Engineering Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DeCompiler</h1>
+            <p> Reverse Engineering Tool</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <h2>Upload C Code</h2>
+                <div class="upload-area" id="uploadArea">
+                    <p>Drag & drop your C file here or <span class="browse-btn" onclick="document.getElementById('fileInput').click()">browse files</span></p>
+                    <input type="file" id="fileInput" accept=".c" style="display: none;">
+                </div>
+                <button id="compileBtn" class="btn" disabled>Compile to Assembly</button>
+            </section>
+
+            <section class="process-section">
+                <h2>Decompilation Process</h2>
+                <div class="process-steps">
+                    <div class="step" id="step1">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Original C Code</h3>
+                            <pre id="originalCode" class="code-display"></pre>
+                        </div>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step" id="step2">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Assembly Code</h3>
+                            <pre id="assemblyCode" class="code-display"></pre>
+                            <button id="decompileBtn" class="btn" disabled>Decompile to C</button>
+                        </div>
+                    </div>
+                    <div class="step-arrow">→</div>
+                    <div class="step" id="step3">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Decompiled C Code</h3>
+                            <pre id="decompiledCode" class="code-display"></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>DeCompiler -  Tool for Understanding Compilation and Decompilation</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
